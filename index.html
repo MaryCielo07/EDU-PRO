@@ -1,0 +1,244 @@
+Este es el HTML completo:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDU Pro - Dashboard Universitario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="scroll-progress-bar" class="scroll-progress"></div>
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+    <div id="auth-container" class="auth-box">
+        <div class="auth-card">
+            <h2>🧠 EDU Pro</h2>
+            <h3 id="auth-title">Iniciar Sesión</h3>
+            <p id="auth-subtitle">Ingresa tus credenciales para acceder al sistema.</p>
+            <form id="form-auth">
+                <div class="input-group">
+                    <label for="auth-email">Correo Electrónico</label>
+                    <input type="email" id="auth-email" placeholder="estudiante@universidad.edu.pe" autocomplete="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="auth-password">Contraseña</label>
+                    <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password" minlength="6" required>
+                </div>
+                <button type="submit" id="btn-auth-submit" class="btn-primary gesture-tap">Ingresar al Dashboard</button>
+            </form>
+            <div class="auth-toggle">
+                <p id="toggle-text">¿No tienes una cuenta? <a href="#" id="link-toggle">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container" class="dashboard-container" style="display: none;">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">🧠 EDU Pro</div>
+                <div class="user-box">
+                    <small>Estudiante:</small>
+                    <span id="user-display-name">Cargando...</span>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <p class="section-title">Navegación</p>
+                <nav aria-label="Principal">
+                    <button type="button" class="nav-btn active gesture-tap" data-target="vista-resumen">📊 Resumen General</button>
+                    <button type="button" class="nav-btn gesture-tap" data-target="vista-tareas">📋 Mis Entregables</button>
+                    <button type="button" class="nav-btn gesture-tap" data-target="vista-notas">🧮 Mis Calificaciones</button>
+                    <button type="button" class="nav-btn gesture-tap" data-target="vista-pomodoro">⏱️ Centro de Estudio</button>
+                    <button type="button" class="nav-btn gesture-tap" data-target="vista-realtime">💬 Sala en Vivo <span id="badge-chat" class="nav-badge" style="display: none;">0</span></button>
+                </nav>
+            </div>
+            <div class="sidebar-section widget-clases">
+                <p class="section-title">Clases de Hoy</p>
+                <div class="clase-item"><span class="clase-hora">08:00</span><span class="clase-nombre">Desarrollo Web</span></div>
+                <div class="clase-item"><span class="clase-hora">10:30</span><span class="clase-nombre">Estructura de Datos</span></div>
+            </div>
+            <button type="button" id="btn-logout" class="btn-logout gesture-tap">🚪 Cerrar Sesión</button>
+        </aside>
+
+        <div class="content-wrapper">
+            <header class="top-bar">
+                <div class="search-box">
+                    <input type="search" id="input-buscador" placeholder="Buscar entregables..." aria-label="Buscar entregables">
+                </div>
+                <div class="top-bar-right">
+                    <div id="ws-status-pill" class="ws-pill connecting">
+                        <span class="ws-dot"></span>
+                        <span id="ws-status-text">Conectando WS...</span>
+                    </div>
+                    <div class="avatar gesture-hover" aria-hidden="true">👨‍🎓</div>
+                </div>
+            </header>
+
+            <main class="main-content" id="main-scroll-area">
+                <section id="vista-resumen" class="tab-content active">
+                    <div class="content-header stagger-item">
+                        <h1>¡Hola de nuevo! 👋</h1>
+                        <p>Este es el resumen de tu avance académico.</p>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-card azul stagger-item gesture-hover">
+                            <h3>Promedio General</h3>
+                            <p id="kpi-promedio-global">0.0</p>
+                            <small class="kpi-meta">Escala de 0 a 20</small>
+                        </div>
+                        <div class="kpi-card verde stagger-item gesture-hover">
+                            <h3>Entregables Activos</h3>
+                            <p id="kpi-tareas-conteo">0</p>
+                            <small class="kpi-meta">Guardados en este navegador</small>
+                        </div>
+                        <div class="kpi-card morado stagger-item gesture-hover">
+                            <h3>Tiempo de Enfoque</h3>
+                            <p id="kpi-tiempo-estudio">0 min</p>
+                            <small class="kpi-meta">Uso del Pomodoro</small>
+                        </div>
+                    </div>
+
+                    <div class="panel-lista stagger-item vitals-panel">
+                        <div class="panel-lista-header">
+                            <h3>⚡ Monitor Core Web Vitals</h3>
+                            <small class="drag-hint">LCP · INP · CLS</small>
+                        </div>
+                        <div class="vitals-grid">
+                            <div class="vital-box">
+                                <span class="vital-label">LCP (Carga Principal)</span>
+                                <strong id="vital-lcp" class="vital-value good">Midiendo...</strong>
+                                <small>Meta: &lt; 2.5s</small>
+                            </div>
+                            <div class="vital-box">
+                                <span class="vital-label">INP (Interacción)</span>
+                                <strong id="vital-inp" class="vital-value good">0 ms</strong>
+                                <small>Meta: &lt; 200ms</small>
+                            </div>
+                            <div class="vital-box">
+                                <span class="vital-label">CLS (Estabilidad Visual)</span>
+                                <strong id="vital-cls" class="vital-value good">0.000</strong>
+                                <small>Meta: &lt; 0.1</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-lista stagger-item zustand-panel">
+                        <div class="panel-lista-header">
+                            <h3>🐻 Inspector de Estado Global</h3>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" id="btn-test-cls" class="btn-ping gesture-tap">🧪 Probar Datos Dinámicos</button>
+                                <button type="button" id="btn-ver-store" class="btn-ping gesture-tap">🔍 Ver JSON Store</button>
+                            </div>
+                        </div>
+                        <pre id="zustand-json-viewer" class="json-box">Haz clic en "Ver JSON Store" para ver el estado guardado...</pre>
+                    </div>
+
+                    <div class="panel-lista stagger-item">
+                        <div class="panel-lista-header">
+                            <h3>📡 Actividad en Tiempo Real</h3>
+                        </div>
+                        <ul id="live-feed-list" class="cls-safe-list">
+                            <li class="feed-empty">Aún no hay actividad.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="vista-tareas" class="tab-content">
+                    <h2 class="stagger-item">📋 Gestor de Entregables Universitarios</h2>
+                    <div class="modulo-flex">
+                        <form id="form-tareas" class="panel-formulario stagger-item">
+                            <h3>Añadir Asignación</h3>
+                            <input type="text" id="tarea-titulo" placeholder="Nombre del entregable / examen" aria-label="Nombre del entregable" maxlength="80" required>
+                            <input type="date" id="tarea-fecha" aria-label="Fecha límite" required>
+                            <button type="submit" class="btn-primary gesture-tap">Registrar Tarea</button>
+                        </form>
+                        <div class="panel-lista stagger-item">
+                            <div class="panel-lista-header">
+                                <h3>Lista de Tareas</h3>
+                                <small class="drag-hint">✋ Arrastra para reordenar</small>
+                            </div>
+                            <ul id="lista-tareas-render" class="cls-safe-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vista-notas" class="tab-content">
+                    <h2 class="stagger-item">🧮 Control de Promedios Ponderados</h2>
+                    <div class="modulo-flex">
+                        <form id="form-notas" class="panel-formulario stagger-item">
+                            <h3>Registrar Evaluación</h3>
+                            <input type="text" id="nota-nombre" placeholder="Ej. Examen Parcial" aria-label="Evaluación" maxlength="60" required>
+                            <input type="number" id="nota-valor" placeholder="Calificación (0 - 20)" aria-label="Calificación" min="0" max="20" step="0.1" required>
+                            <input type="number" id="nota-peso" placeholder="Peso Académico (1 - 100%)" aria-label="Peso en porcentaje" min="1" max="100" required>
+                            <button type="submit" class="btn-primary gesture-tap">Guardar Nota</button>
+                        </form>
+                        <div class="panel-lista stagger-item">
+                            <div class="panel-lista-header">
+                                <h3>Mis Notas</h3>
+                            </div>
+                            <ul id="lista-notas-render" class="cls-safe-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vista-pomodoro" class="tab-content">
+                    <h2 class="stagger-item">⏱️ Centro de Estudio</h2>
+                    <div class="pomodoro-container stagger-item">
+                        <div class="pomodoro-box">
+                            <h3>Pomodoro de 25 minutos</h3>
+                            <div class="timer-ring-wrapper">
+                                <svg class="progress-ring" width="240" height="240" aria-hidden="true">
+                                    <circle cx="120" cy="120" r="108" fill="none" stroke="#e2e8f0" stroke-width="12"></circle>
+                                    <circle id="pomo-ring-circle" class="progress-ring__circle" cx="120" cy="120" r="108" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round"></circle>
+                                </svg>
+                                <div id="timer-display" class="timer-display">25:00</div>
+                            </div>
+                            <div class="timer-controls">
+                                <button type="button" id="btn-pomo-start" class="btn-pomo verde gesture-tap">Iniciar</button>
+                                <button type="button" id="btn-pomo-pause" class="btn-pomo naranja gesture-tap" disabled>Pausar</button>
+                                <button type="button" id="btn-pomo-reset" class="btn-pomo rojo gesture-tap">Reiniciar</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vista-realtime" class="tab-content">
+                    <h2 class="stagger-item">💬 Sala en Vivo</h2>
+                    <div class="chat-layout stagger-item">
+                        <div class="rooms-sidebar">
+                            <h3>Salas</h3>
+                            <p class="rooms-desc">Mensajes entre pestañas de este navegador.</p>
+                            <button type="button" class="room-btn active" data-room="general"># General</button>
+                            <button type="button" class="room-btn" data-room="desarrollo-web"># Desarrollo Web</button>
+                            <button type="button" class="room-btn" data-room="estructura-datos"># Estructura de Datos</button>
+                            <div class="ws-test-box">
+                                <small>Prueba la conexión WebSocket</small>
+                                <button type="button" id="btn-ws-ping" class="btn-ping gesture-tap">Enviar ping</button>
+                            </div>
+                        </div>
+                        <div class="chat-box">
+                            <div class="chat-header">
+                                <div>
+                                    <strong id="current-room-title"># General</strong>
+                                    <span id="typing-indicator" class="typing-text"></span>
+                                </div>
+                                <span class="room-tag">En vivo</span>
+                            </div>
+                            <div id="chat-messages" class="chat-messages"></div>
+                            <form id="form-chat" class="chat-form">
+                                <input type="text" id="chat-input" placeholder="Escribe un mensaje..." aria-label="Mensaje" autocomplete="off" maxlength="300">
+                                <button type="submit" class="btn-send gesture-tap">Enviar</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
