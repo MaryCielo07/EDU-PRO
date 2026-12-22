@@ -158,9 +158,11 @@ function estadoWS(clase, texto) {
     $('ws-status-pill').className = 'ws-pill ' + clase;
     $('ws-status-text').textContent = texto;
 }
-function iniciarWebSocket() {
+async function iniciarWebSocket() {
+    let url = 'wss://echo.websocket.org';
+    try { url = (await (await fetch('/api/config')).json()).wsUrl || url; } catch (e) {}
     try {
-        socket = new WebSocket('wss://echo.websocket.events');
+        socket = new WebSocket(url);
         socket.addEventListener('open', () => { estadoWS('connected', 'WebSocket conectado'); registrarEnFeed('Conexión WebSocket establecida.'); });
         socket.addEventListener('close', () => estadoWS('disconnected', 'WS Desconectado'));
         socket.addEventListener('error', () => estadoWS('disconnected', 'WS Desconectado'));
